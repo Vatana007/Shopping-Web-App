@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#7B61FF">
+    <link rel="apple-touch-icon" href="/static/img/logo.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <title>ShopPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(reg => console.log('Service Worker: Registered'))
+                    .catch(err => console.log('Service Worker: Error', err));
+            });
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="app-header glass" id="main-header">
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search collection..." onkeyup="filterProducts()">
+        </div>
+        <div class="icon-btn relative" onclick="switchTab('cart')">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count" class="badge-count hidden">0</span>
+        </div>
+    </header>
+
+    <div id="toast-container"></div>
+
+    <main id="app-container">
+
+        <div id="home-view" class="tab-view active">
+            <div class="carousel-container">
+                <div class="carousel-track" id="hero-carousel">
+
+                    <div class="carousel-slide carousel-slide-first">
+                        <div class="slide-content">
+                            <span class="slide-tag">New Season</span>
+                            <h1>Summer<br>Fashion</h1>
+                            <button class="slide-btn">Shop Now</button>
+                        </div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/5499/5499206.png" class="slide-img floating">
+                    </div>
+
+                    <div class="carousel-slide carousel-slide-second">
+                        <div class="slide-content">
+                            <span class="slide-tag slide-tag-second">Gadgets</span>
+                            <h1>Future<br>Tech</h1>
+                            <button class="slide-btn">Explore</button>
+                        </div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png"
+                            class="slide-img floating delay-500">
+                    </div>
+
+                    <div class="carousel-slide carousel-slide-third">
+                        <div class="slide-content">
+                            <span class="slide-tag slide-tag-third">Music</span>
+                            <h1>Pro<br>Sound</h1>
+                            <button class="slide-btn">Listen</button>
+                        </div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/5906/5906124.png"
+                            class="slide-img floating slide-img-lg delay-1000">
+                    </div>
+
+                    <div class="carousel-slide carousel-slide-fourth">
+                        <div class="slide-content">
+                            <span class="slide-tag slide-tag-fourth">Special</span>
+                            <h1>Mega<br>Sale</h1>
+                            <button class="slide-btn">Grab It</button>
+                        </div>
+                        <img src="https://cdn-icons-png.flaticon.com/512/2956/2956820.png"
+                            class="slide-img floating delay-1500">
+                    </div>
+                </div>
+
+                <div class="carousel-dots" id="carousel-dots">
+                    <div class="dot active" onclick="scrollToSlide(0)"></div>
+                    <div class="dot" onclick="scrollToSlide(1)"></div>
+                    <div class="dot" onclick="scrollToSlide(2)"></div>
+                    <div class="dot" onclick="scrollToSlide(3)"></div>
+                </div>
+            </div>
+
+            <div class="categories-scroll">
+                <button class="cat-pill active" onclick="filterCategory('All', this)">All</button>
+                <button class="cat-pill" onclick="filterCategory('Shoes', this)">Shoes</button>
+                <button class="cat-pill" onclick="filterCategory('Clothing', this)">Clothing</button>
+                <button class="cat-pill" onclick="filterCategory('Tech', this)">Tech</button>
+            </div>
+
+            <div id="skeleton-loader" class="product-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <div id="product-list" class="product-grid hidden"></div>
+        </div>
+
+        <div id="favorites-view" class="tab-view hidden">
+            <div class="page-title">
+                <h1>Saved Items</h1>
+            </div>
+            <div id="favorites-list" class="product-grid mt-20"></div>
+        </div>
+
+        <div id="cart-view" class="tab-view hidden">
+            <div class="page-title">
+                <h1>My Cart</h1>
+            </div>
+
+            <div id="cart-items" class="cart-scroll-area">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+
+            <div class="cart-footer-section">
+                <div class="total-row">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button class="checkout-btn-dark" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+
+        <div id="profile-view" class="tab-view hidden">
+            <div class="profile-header-modern">
+                <div class="profile-top-row">
+                    <h2 class="header-title">My Profile</h2>
+                    <button class="btn-logout-pill" onclick="logoutApp()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <div class="profile-identity">
+                    <div class="avatar-container">
+                        <img src="" id="user-avatar" alt="Profile" class="object-cover">
+                        <button class="edit-avatar-btn" onclick="openEditProfile()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h2 id="user-name">Guest User</h2>
+                    <p id="user-email">Sign in to view details</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card" onclick="switchTab('favorites')">
+                        <span class="stat-val" id="profile-saved-count">0</span>
+                        <span class="stat-label">Saved</span>
+                    </div>
+                    <div class="stat-card" onclick="openOrders()">
+                        <span class="stat-val"><i class="fas fa-history text-yellow"></i></span>
+                        <span class="stat-label">Orders</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-scroll-area pb-20">
+                <div class="menu-section-title">My Account</div>
+                <div class="settings-list">
+                    <div class="setting-item clickable" onclick="openOrders()">
+                        <div class="setting-icon bg-orange"><i class="fas fa-box-open"></i></div>
+                        <div class="setting-text">Order History</div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+
+                    <div class="setting-item clickable" onclick="openAddress()">
+                        <div class="setting-icon bg-green"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="setting-text">My Address</div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                </div>
+
+                <div class="menu-section-title">App Settings</div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-icon bg-dark"><i class="fas fa-moon"></i></div>
+                        <div class="setting-text">Dark Mode</div>
+                        <div id="dark-mode-toggle" class="toggle-switch cursor-pointer" onclick="toggleTheme()">
+                            <div class="toggle-knob"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item clickable" onclick="openEditProfile()">
+                        <div class="setting-icon bg-blue"><i class="fas fa-user-cog"></i></div>
+                        <div class="setting-text">Edit Profile</div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+
+                    <div class="setting-item clickable" onclick="openChangePasswordModal()">
+                        <div class="setting-icon bg-danger"><i class="fas fa-lock"></i></div>
+                        <div class="setting-text">Change Password</div>
+                        <i class="fas fa-chevron-right arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="change-pass-modal" class="modal-sheet hidden">
+        <div class="modal-overlay" onclick="closeModal('change-pass-modal')"></div>
+        <div class="sheet-content">
+            <div class="drag-handle"></div>
+            <div class="modal-header">
+                <h3 class="fw-extrabold" style="font-size:1.2rem;">Security Check</h3>
+                <button class="border-none bg-transparent text-gray"
+                    onclick="closeModal('change-pass-modal')">Cancel</button>
+            </div>
+
+            <div id="cp-step-1" class="text-center pb-20">
+                <div class="icon-circle-bg" style="width:70px; height:70px; font-size:1.5rem; margin-bottom:15px;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="text-dark fw-bold mb-10">Verify it's you</h2>
+                <p class="text-gray mb-20" style="font-size:0.95rem;">
+                    For your security, we need to send a verification code to your email: <br>
+                    <b id="cp-email-display" class="text-dark"></b>
+                </p>
+                <button class="btn-primary-block" onclick="sendChangePassOTP()">
+                    Send Verification Code
+                </button>
+            </div>
+
+            <div id="cp-step-2" class="hidden">
+                <p class="text-gray mb-20 text-center">Code sent! Enter it below.</p>
+
+                <div class="otp-input-container mb-20">
+                    <input type="text" id="cp-otp" placeholder="6-Digit Code" maxlength="6"
+                        style="text-align:center; letter-spacing: 5px; font-size: 1.2rem; padding:12px;">
+                </div>
+
+                <div class="modern-input-group">
+                    <input type="password" id="cp-new-pass" required placeholder=" ">
+                    <label>New Password</label>
+                    <i class="fas fa-key input-icon"></i>
+                </div>
+
+                <div class="modern-input-group">
+                    <input type="password" id="cp-confirm-pass" required placeholder=" ">
+                    <label>Confirm Password</label>
+                    <i class="fas fa-check-double input-icon"></i>
+                </div>
+
+                <button class="btn-primary-block" onclick="confirmChangePassword()">
+                    Update Password
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-modal" class="modal-sheet hidden">
+        <div class="modal-overlay" onclick="closeProductModal()"></div>
+
+        <div class="sheet-content modern-sheet">
+            <button class="close-float" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modern-img-wrapper">
+                <img id="detail-img" src="" alt="Product Image">
+            </div>
+
+            <div class="sheet-body-scroll">
+                <div class="modern-details">
+
+                    <div class="detail-header">
+                        <span id="detail-category" class="detail-tag">Category</span>
+                        <div class="rating-pill"><i class="fas fa-star"></i> 4.8</div>
+                    </div>
+
+                    <h1 id="detail-name">Product Name</h1>
+                    <h2 id="detail-price">$0.00</h2>
+
+                    <div class="size-section">
+                        <span class="section-label">Select Size</span>
+                        <div class="size-grid">
+                            <button class="size-btn">39</button>
+                            <button class="size-btn active">40</button>
+                            <button class="size-btn">41</button>
+                            <button class="size-btn">42</button>
+                            <button class="size-btn">43</button>
+                        </div>
+                    </div>
+
+                    <div class="desc-section">
+                        <span class="section-label">Description</span>
+                        <p id="detail-desc">
+                            Experience premium comfort and style. This product features breathable materials, ergonomic
+                            design, and a modern aesthetic suitable for daily use.
+                        </p>
+                    </div>
+
+                    <div class="spacer-100"></div>
+                </div>
+            </div>
+
+            <div class="sheet-footer-fixed">
+                <button class="icon-btn-large outline" onclick="toggleFavoriteFromDetail()">
+                    <i id="detail-fav-icon" class="far fa-heart"></i>
+                </button>
+                <button class="btn-primary-block" onclick="addToCartFromDetail()">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="address-modal" class="modal-sheet hidden">
+        <div class="modal-overlay" onclick="closeModal('address-modal')"></div>
+        <div class="sheet-content">
+            <div class="drag-handle"></div>
+            <div class="modal-header">
+                <h3 class="fw-extrabold" style="font-size:1.4rem;">Delivery Info</h3>
+                <button class="icon-btn-ghost" onclick="closeModal('address-modal')">Cancel</button>
+            </div>
+
+            <div class="delivery-details-form pt-10">
+                <div class="pro-input-container">
+                    <i class="fas fa-map-marker-alt pro-input-icon text-danger"></i>
+                    <div class="pro-input-group">
+                        <label class="pro-input-label">Delivery Address</label>
+                        <input type="text" id="new-address-input" class="pro-input"
+                            placeholder="House #, Street, City...">
+                    </div>
+                </div>
+
+                <div class="pro-input-container">
+                    <i class="fas fa-phone pro-input-icon text-success"></i>
+                    <div class="pro-input-group">
+                        <label class="pro-input-label">Phone Number</label>
+                        <input type="tel" id="new-phone-input" class="pro-input" placeholder="012 345 678">
+                    </div>
+                </div>
+
+                <div style="background:var(--light-gray); padding:15px; border-radius:12px; margin-top:15px;">
+                    <p class="text-gray" style="font-size:0.85rem; line-height:1.5;">
+                        <i class="fas fa-info-circle"></i> ensure your phone number is active so our rider can contact
+                        you.
+                    </p>
+                </div>
+
+                <div class="spacer-100"></div>
+            </div>
+
+            <div class="sheet-footer-fixed" style="padding-bottom:30px;">
+                <button class="btn-primary-block" onclick="saveAddress()">Update Address</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-preview-modal" class="modal-sheet hidden bg-white-soft">
+        <div class="modal-overlay" onclick="closeModal('checkout-preview-modal')"></div>
+        <div class="sheet-content modern-sheet">
+            <div class="drag-handle" style="margin-top:15px;"></div>
+            <div class="modal-header" style="padding: 0 24px;">
+                <h3 class="fw-extrabold" style="font-size:1.4rem;">Review Order</h3>
+                <button class="icon-btn-ghost" onclick="closeModal('checkout-preview-modal')">Cancel</button>
+            </div>
+
+            <div class="sheet-body-scroll" style="padding: 24px;">
+                <div class="checkout-card clickable" onclick="openAddress()"
+                    style="border:1px solid var(--primary); background:var(--primary-soft);">
+                    <div class="checkout-icon bg-primary"><i class="fas fa-map-marker-alt"></i></div>
+                    <div style="flex:1;">
+                        <span class="checkout-label" style="color:var(--primary);">Delivering To</span>
+                        <p id="checkout-address-display" class="checkout-address-text fw-bold">Loading...</p>
+                        <p id="checkout-phone-display" class="checkout-phone-text text-gray" style="font-size:0.85rem;">
+                            Loading...</p>
+                    </div>
+                    <div class="text-primary fw-bold" style="font-size:0.8rem;">CHANGE</div>
+                </div>
+
+                <div class="checkout-section-title">Items</div>
+                <div id="checkout-items-list" class="checkout-section-box"></div>
+
+                <div class="checkout-section-title">Payment Summary</div>
+                <div class="bill-summary-box">
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal" class="fw-bold">$0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Delivery Fee</span>
+                        <span class="text-success fw-bold">Free</span>
+                    </div>
+                    <div style="border-top:1px dashed var(--border); margin: 15px 0;"></div>
+                    <div class="bill-row total">
+                        <span>Total To Pay</span>
+                        <span id="checkout-final-total" class="text-primary">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="spacer-100"></div>
+            </div>
+
+            <div class="sheet-footer-fixed" style="padding: 16px 24px 30px;">
+                <button class="btn-primary-block confirm-btn-content" onclick="confirmOrder()"
+                    style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Place Order</span>
+                    <span id="checkout-btn-total"
+                        style="background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:8px;">$0.00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-view" class="fullscreen-modal hidden"
+        style="z-index: 2000; background: rgba(20, 20, 20, 0.7); backdrop-filter: blur(10px);">
+
+        <div class="receipt-card">
+
+            <div class="receipt-header">
+                <div class="success-icon-bounce">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h2 class="receipt-title">Payment Successful!</h2>
+                <p class="receipt-subtitle">Your order has been confirmed.</p>
+            </div>
+
+            <div class="receipt-cutout-row">
+                <div class="notch-left"></div>
+                <div class="dashed-line"></div>
+                <div class="notch-right"></div>
+            </div>
+
+            <div class="receipt-body">
+                <div class="receipt-row-lg">
+                    <span class="text-gray">Total Paid</span>
+                    <span id="suc-total-price" class="text-dark fw-extrabold" style="font-size: 1.5rem;">$0.00</span>
+                </div>
+
+                <div class="receipt-grid">
+                    <div>
+                        <span class="label-xs">Order ID</span>
+                        <span id="suc-order-id" class="val-sm">#0000</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="label-xs">Date</span>
+                        <span id="suc-date" class="val-sm">...</span>
+                    </div>
+                    <div>
+                        <span class="label-xs">Payment Method</span>
+                        <span class="val-sm">Cash on Delivery</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="label-xs">Customer</span>
+                        <span id="suc-customer" class="val-sm">User</span>
+                    </div>
+                </div>
+
+                <div class="label-xs mt-20 mb-10">ORDER SUMMARY</div>
+                <div id="suc-items-list" class="receipt-items-scroll">
+                </div>
+            </div>
+
+            <div class="receipt-footer">
+                <button onclick="closeSuccessScreen()" class="btn-full-dark">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="error-view" class="fullscreen-modal error-screen-modal hidden">
+        <div class="success-anim-container">
+            <div class="cross-circle"><i class="fas fa-times"></i></div>
+            <div class="ripple bg-red"></div>
+            <div class="ripple delay bg-red"></div>
+        </div>
+        <h1 class="success-screen-title">Ooops!</h1>
+        <p id="error-msg" class="success-screen-msg" style="max-width: 80%;">Something went wrong.</p>
+        <button onclick="closeErrorScreen()" class="error-action-btn">Try Again</button>
+    </div>
+
+    <div id="edit-profile-modal" class="modal-sheet hidden">
+        <div class="modal-overlay" onclick="closeModal('edit-profile-modal')"></div>
+        <div class="sheet-content">
+            <div class="drag-handle"></div>
+            <div class="modal-header">
+                <h3 class="fw-extrabold" style="font-size:1.4rem;">Edit Profile</h3>
+                <button class="icon-btn-ghost" onclick="closeModal('edit-profile-modal')">Cancel</button>
+            </div>
+
+            <div class="text-center mb-20">
+                <div class="avatar-container">
+                    <img id="edit-avatar-preview" src="" class="object-cover">
+                    <input type="file" id="file-upload" accept="image/*" style="display:none;"
+                        onchange="previewImage(event)">
+                    <label for="file-upload" class="edit-avatar-btn cursor-pointer">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                </div>
+                <p class="text-gray" style="font-size:0.85rem;">Tap icon to change photo</p>
+            </div>
+
+            <div class="form-container">
+                <div class="pro-input-container">
+                    <i class="fas fa-user pro-input-icon"></i>
+                    <div class="pro-input-group">
+                        <label class="pro-input-label">Full Name</label>
+                        <input type="text" id="edit-name" class="pro-input" placeholder="Your Name">
+                    </div>
+                </div>
+
+                <div class="pro-input-container">
+                    <i class="fas fa-envelope pro-input-icon"></i>
+                    <div class="pro-input-group">
+                        <label class="pro-input-label">Email Address</label>
+                        <input type="email" id="edit-email" class="pro-input" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="spacer-100"></div>
+            </div>
+
+            <div class="sheet-footer-fixed" style="padding-bottom:30px;">
+                <button class="btn-primary-block" onclick="saveProfileChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="orders-modal" class="modal-sheet hidden">
+        <div class="modal-overlay" onclick="closeModal('orders-modal')"></div>
+        <div class="sheet-content modern-sheet">
+            <div class="drag-handle" style="margin-top:15px;"></div>
+            <div class="modal-header" style="padding: 0 24px;">
+                <h3 class="fw-extrabold" style="font-size:1.4rem;">My Orders</h3>
+                <button class="icon-btn-ghost" onclick="closeModal('orders-modal')"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div id="orders-list-container" class="sheet-body-scroll" style="padding: 20px; padding-bottom:100px;">
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="fullscreen-modal hidden">
+        <div class="auth-container">
+
+            <button class="close-auth-btn" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div id="login-form" class="auth-view">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to continue shopping</p>
+                </div>
+
+                <div class="google-auth-wrapper">
+                    <div id="google-btn-login"></div>
+                </div>
+
+                <div class="auth-divider"><span>OR</span></div>
+
+                <div class="modern-input-group">
+                    <input type="email" id="login-email" required placeholder=" ">
+                    <label>Email Address</label>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+
+                <div class="modern-input-group">
+                    <input type="password" id="login-pass" required placeholder=" ">
+                    <label>Password</label>
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+
+                <div class="auth-actions">
+                    <a href="#" class="forgot-link" onclick="showForgotPass()">Forgot Password?</a>
+                </div>
+
+                <button class="btn-primary-block btn-lg" onclick="loginUser()">
+                    Sign In <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="auth-footer">
+                    Don't have an account? <span onclick="showRegister()">Sign up</span>
+                </div>
+            </div>
+
+            <div id="register-form" class="auth-view hidden">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join us for exclusive offers</p>
+                </div>
+
+                <div class="google-auth-wrapper">
+                    <div id="google-btn-register"></div>
+                </div>
+
+                <div class="auth-divider"><span>OR</span></div>
+
+                <div class="modern-input-group">
+                    <input type="text" id="reg-name" required placeholder=" ">
+                    <label>Full Name</label>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+
+                <div class="modern-input-group">
+                    <input type="email" id="reg-email" required placeholder=" ">
+                    <label>Email Address</label>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+
+                <div class="modern-input-group">
+                    <input type="password" id="reg-pass" required placeholder=" ">
+                    <label>Password</label>
+                    <i class="fas fa-lock input-icon"></i>
+                </div>
+
+                <button class="btn-primary-block btn-lg" onclick="registerUser()">
+                    Create Account
+                </button>
+
+                <div class="auth-footer">
+                    Already have an account? <span onclick="showLogin()">Sign In</span>
+                </div>
+            </div>
+
+            <div id="verify-form" class="auth-view hidden">
+                <div class="auth-header">
+                    <div class="icon-circle-bg">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h2>Verify Email</h2>
+                    <p>We sent a 6-digit code to <br><b id="verify-email-display" class="text-dark"></b></p>
+                </div>
+
+                <div class="otp-input-container">
+                    <input type="text" id="otp-code" placeholder="Enter 6-digit code" maxlength="6"
+                        style="text-align:center; letter-spacing: 5px; font-size: 1.5rem;">
+                </div>
+
+                <button class="btn-primary-block btn-lg" onclick="verifyEmailCode()">
+                    Verify & Login
+                </button>
+
+                <div class="auth-footer">
+                    Didn't receive code? <span onclick="resendCode()">Resend</span>
+                </div>
+            </div>
+
+            <div id="forgot-form" class="auth-view hidden">
+
+                <div id="forgot-step-1">
+                    <div class="auth-header">
+                        <div class="icon-circle-bg" style="background: #FEE2E2; color: #EF4444;">
+                            <i class="fas fa-lock-open"></i>
+                        </div>
+                        <h2>Reset Password</h2>
+                        <p>Enter your email to receive a recovery code.</p>
+                    </div>
+
+                    <div class="modern-input-group">
+                        <input type="email" id="forgot-email" required placeholder=" ">
+                        <label>Email Address</label>
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+
+                    <button class="btn-primary-block btn-lg" onclick="initiateForgotPass()">
+                        Send Recovery Code
+                    </button>
+                </div>
+
+                <div id="forgot-step-2" class="hidden">
+                    <div class="auth-header">
+                        <div class="icon-circle-bg bg-success-soft">
+                            <i class="fas fa-shield-alt text-success"></i>
+                        </div>
+                        <h2>Secure Account</h2>
+                        <p class="text-gray">Code sent to <b id="forgot-email-display" class="text-dark"></b></p>
+                    </div>
+
+                    <div class="otp-input-container">
+                        <input type="text" id="forgot-otp" placeholder="Enter Code" maxlength="6"
+                            class="otp-spaced-input" style="text-align:center; letter-spacing:5px; font-size:1.5rem;">
+                    </div>
+
+                    <div class="modern-input-group">
+                        <input type="password" id="forgot-new-pass" required placeholder=" ">
+                        <label>New Password</label>
+                        <i class="fas fa-key input-icon"></i>
+                    </div>
+
+                    <button class="btn-primary-block btn-lg" onclick="finishForgotPass()">
+                        Reset Password
+                    </button>
+
+                    <div class="auth-footer">
+                        Remembered it? <span onclick="showLogin()" class="cursor-pointer"
+                            style="font-weight:800; text-decoration:underline;">Back to Login</span>
+                    </div>
+                </div>
+
+                <div class="auth-footer">
+                    Remembered it? <span onclick="showLogin()">Back to Login</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="confirm-popup" class="confirm-overlay hidden">
+        <div class="confirm-box">
+            <div class="icon-circle-bg bg-primary-soft">
+                <i class="fas fa-shopping-bag text-primary"></i>
+            </div>
+            <h3>Confirm Order</h3>
+            <p>Are you sure you want to pay <b id="confirm-popup-total" class="text-dark">$0.00</b>?</p>
+
+            <div class="confirm-actions">
+                <button class="confirm-btn-no" onclick="closeConfirmPopup()">Cancel</button>
+                <button class="confirm-btn-yes" onclick="finalizeOrder()">Yes, Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-confirm-popup" class="confirm-overlay hidden" style="z-index: 3100;">
+        <div class="confirm-box">
+            <div class="icon-circle-bg" style="background: #F3F4F6; color: #6B7280;">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+
+            <h3>Log Out?</h3>
+            <p>Are you sure you want to sign out?</p>
+
+            <div class="confirm-actions">
+                <button class="confirm-btn-no" onclick="closeLogoutPopup()">Cancel</button>
+
+                <button class="confirm-btn-yes" onclick="confirmLogoutAction()"
+                    style="background: #EF4444; color: white;">
+                    Log Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-feedback-popup" class="fullscreen-modal hidden"
+        style="z-index: 3000; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);">
+        <div class="auth-popup-card">
+            <div class="auth-anim-icon" id="auth-icon-container">
+            </div>
+            <h2 id="auth-popup-title">Welcome Back!</h2>
+            <p id="auth-popup-msg">You have successfully logged in.</p>
+        </div>
+    </div>
+
+    <nav class="bottom-nav glass">
+        <div class="nav-item active" id="home-nav" onclick="switchTab('home')"><i class="fas fa-home"></i></div>
+        <div class="nav-item" id="favorite-nav" onclick="switchTab('favorites')"><i class="fas fa-heart"></i></div>
+        <div class="nav-item" id="card-nav" onclick="switchTab('cart')"><i class="fas fa-shopping-bag"></i></div>
+        <div class="nav-item" id="profile-nav" onclick="switchTab('profile')"><i class="fas fa-user"></i></div>
+    </nav>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

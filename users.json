@@ -1,0 +1,632 @@
+[
+    {
+        "name": "Vatana",
+        "email": "vtnvatana009@gmail.com",
+        "password": "Vatana009",
+        "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLNzbYpi2fZtuFR28Jtn8zRD3zxoyp0U4SDAg10mPzOgnjk06c=s96-c",
+        "balance": 8881.0,
+        "addresses": [
+            "KPC (Tel: 0715831867)"
+        ],
+        "orders": [
+            {
+                "id": 1767156147,
+                "date": "2025-12-31 11:42",
+                "total": 10,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Clothing",
+                        "id": 1767086522,
+                        "image": "https://wrogn.com/cdn/shop/files/Picasso-Gone-Wrogn-Back-Printed-T-Shirt.webp?v=1744697737",
+                        "name": "T-Shirt",
+                        "price": 10,
+                        "status": "In Stock",
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767156064,
+                "date": "2025-12-31 11:41",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767088006,
+                "date": "2025-12-30 16:46",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767086943,
+                "date": "2025-12-30 04:29",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767058578,
+                "date": "2025-12-29 20:36",
+                "total": 120,
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767014621,
+                "date": "2025-12-29 08:23",
+                "total": 120,
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767014466,
+                "date": "2025-12-29 08:21",
+                "total": 120,
+                "status": "Pending",
+                "customer": "vtnvatana009@gmail.com",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767014411,
+                "date": "2025-12-29 08:20",
+                "total": 399,
+                "status": "Pending",
+                "customer": "vtnvatana009@gmail.com",
+                "items": [
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767014359,
+                "date": "2025-12-29 08:19",
+                "total": 120,
+                "status": "Pending",
+                "customer": "vtnvatana009@gmail.com",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Phin phin",
+        "email": "queen006@gmail.com",
+        "password": "842518",
+        "avatar": null,
+        "balance": 0.0,
+        "addresses": [],
+        "orders": []
+    },
+    {
+        "name": "Phin phin",
+        "email": "queen001@gmail.com",
+        "password": "123",
+        "avatar": null,
+        "balance": 89999999994414.0,
+        "addresses": [
+            "Cambodia (Tel: 0978645443)"
+        ],
+        "orders": [
+            {
+                "id": 1767015253,
+                "date": "2025-12-29 08:34",
+                "total": 5586,
+                "items": [
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "quantity": 14
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Admin",
+        "email": "admin@shop.com",
+        "password": "admin123",
+        "avatar": null,
+        "balance": 9520.0,
+        "addresses": [],
+        "orders": [
+            {
+                "id": 1767087438,
+                "date": "2025-12-30 04:37",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767087317,
+                "date": "2025-12-30 04:35",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767087263,
+                "date": "2025-12-30 04:34",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767087067,
+                "date": "2025-12-30 04:31",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Vatana",
+        "email": "vuthvatana.study@gmail.com",
+        "password": "Vatana008",
+        "avatar": "https://lh3.googleusercontent.com/a/ACg8ocJd9pox_LmxHjH7HYgyoc0gMa2zJm3jq07TIO5IPUuDMEgh80M=s96-c",
+        "balance": 0.0,
+        "addresses": [
+            "KPC"
+        ],
+        "orders": [
+            {
+                "id": 1767172294,
+                "date": "2025-12-31 16:11",
+                "total": 50,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Clothing",
+                        "id": 1767086792,
+                        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu0DvZ1YJqJx1T1LWBQW0MOQU5336lD5WU2A&s",
+                        "name": "Blazer",
+                        "price": 50,
+                        "status": "In Stock",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767172184,
+                "date": "2025-12-31 16:09",
+                "total": 10,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Clothing",
+                        "id": 1767086522,
+                        "image": "https://wrogn.com/cdn/shop/files/Picasso-Gone-Wrogn-Back-Printed-T-Shirt.webp?v=1744697737",
+                        "name": "T-Shirt",
+                        "price": 10,
+                        "status": "In Stock",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767172162,
+                "date": "2025-12-31 16:09",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "status": "New Arrival",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767172145,
+                "date": "2025-12-31 16:09",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "status": "New Arrival",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767172065,
+                "date": "2025-12-31 16:07",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "status": "New Arrival",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767171856,
+                "date": "2025-12-31 16:04",
+                "total": 399,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "status": "In Stock",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767171605,
+                "date": "2025-12-31 16:00",
+                "total": 50,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Clothing",
+                        "id": 1767086792,
+                        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu0DvZ1YJqJx1T1LWBQW0MOQU5336lD5WU2A&s",
+                        "name": "Blazer",
+                        "price": 50,
+                        "status": "In Stock",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767170598,
+                "date": "2025-12-31 15:43",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "status": "New Arrival",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767170329,
+                "date": "2025-12-31 15:38",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "status": "New Arrival",
+                        "quantity": 1,
+                        "selected": true
+                    }
+                ]
+            },
+            {
+                "id": 1767144557,
+                "date": "2025-12-31 08:29",
+                "total": 120,
+                "status": "Cancelled",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767100820,
+                "date": "2025-12-30 20:20",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767096128,
+                "date": "2025-12-30 19:02",
+                "total": 519,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    },
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767091187,
+                "date": "2025-12-30 17:39",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767089991,
+                "date": "2025-12-30 17:19",
+                "total": 120,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Shoes",
+                        "id": 1,
+                        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                        "name": "Nike Air Zoom",
+                        "price": 120,
+                        "quantity": 1
+                    }
+                ]
+            },
+            {
+                "id": 1767089598,
+                "date": "2025-12-30 17:13",
+                "total": 399,
+                "status": "Pending",
+                "items": [
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "quantity": 1
+                    }
+                ]
+            }
+        ],
+        "phone": "0123286744",
+        "cart": [
+            {
+                "category": "Clothing",
+                "id": 1767086660,
+                "image": "https://triprindia.com/cdn/shop/files/3_1_16284f4a-d74e-4d1d-aa2b-10b34f6c912a.jpg?v=1750685929",
+                "name": "T-Shirt",
+                "price": 25,
+                "status": "In Stock",
+                "quantity": 1,
+                "selected": false
+            }
+        ],
+        "favorites": [
+            1767086792
+        ]
+    },
+    {
+        "name": "Test User",
+        "email": "vuthvatana09@gmail.com",
+        "password": "\u17c1\u17c7\u17b6\u178f\u17b6\u1793\u17b6\u17e0\u17e0\u17e8",
+        "avatar": null,
+        "balance": 0.0,
+        "addresses": [
+            "KPS"
+        ],
+        "orders": [
+            {
+                "id": 1767160214,
+                "date": "2025-12-31 12:50",
+                "total": 399,
+                "status": "Delivered",
+                "items": [
+                    {
+                        "category": "Tech",
+                        "id": 2,
+                        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+                        "name": "Apple Watch S8",
+                        "price": 399,
+                        "status": "In Stock",
+                        "quantity": 1
+                    }
+                ]
+            }
+        ],
+        "auth_method": "email",
+        "is_verified": true,
+        "cart": [
+            {
+                "category": "Shoes",
+                "id": 1,
+                "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+                "name": "Nike Air Zoom",
+                "price": 120,
+                "quantity": 2,
+                "selected": false,
+                "status": "New Arrival"
+            },
+            {
+                "category": "Clothing",
+                "id": 1767086792,
+                "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu0DvZ1YJqJx1T1LWBQW0MOQU5336lD5WU2A&s",
+                "name": "Blazer",
+                "price": 50,
+                "quantity": 3,
+                "selected": false,
+                "status": "In Stock"
+            }
+        ],
+        "favorites": [],
+        "phone": "0123286744"
+    },
+    {
+        "name": "Brother Cambodia",
+        "email": "cambodiabrother3@gmail.com",
+        "password": "",
+        "avatar": "https://lh3.googleusercontent.com/a/ACg8ocIImEYYbsIaO5sKhepk0oNy3yVjkGvDPTSMbWf71IL-XBQk1w=s96-c",
+        "balance": 0.0,
+        "addresses": [],
+        "orders": [],
+        "cart": [],
+        "favorites": [],
+        "is_verified": true,
+        "auth_method": "google"
+    }
+]

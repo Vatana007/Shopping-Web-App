@@ -1,0 +1,45 @@
+[
+    {
+        "id": 1,
+        "name": "Nike Air Zoom",
+        "price": 120.0,
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",
+        "category": "Shoes",
+        "status": "New Arrival"
+    },
+    {
+        "id": 2,
+        "name": "Apple Watch S8",
+        "price": 399.0,
+        "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80",
+        "category": "Tech"
+    },
+    {
+        "id": 1767086522,
+        "name": "T-Shirt",
+        "category": "Clothing",
+        "price": 10.0,
+        "image": "https://wrogn.com/cdn/shop/files/Picasso-Gone-Wrogn-Back-Printed-T-Shirt.webp?v=1744697737"
+    },
+    {
+        "id": 1767086660,
+        "name": "T-Shirt",
+        "category": "Clothing",
+        "price": 25.0,
+        "image": "https://triprindia.com/cdn/shop/files/3_1_16284f4a-d74e-4d1d-aa2b-10b34f6c912a.jpg?v=1750685929"
+    },
+    {
+        "id": 1767086792,
+        "name": "Blazer",
+        "category": "Clothing",
+        "price": 50.0,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu0DvZ1YJqJx1T1LWBQW0MOQU5336lD5WU2A&s"
+    },
+    {
+        "id": 1767086888,
+        "name": "Shoes",
+        "category": "Shoes",
+        "price": 20.0,
+        "image": "https://m.media-amazon.com/images/I/41KWHrefcpL._AC_.jpg"
+    }
+]

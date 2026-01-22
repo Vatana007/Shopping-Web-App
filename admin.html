@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Pro - ShopPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/admin.css">
+    <style>
+        /* Small inline style for product status badges in admin table */
+        .status-badge-admin {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-badge-admin.in-stock {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge-admin.out-of-stock {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-badge-admin.new-arrival {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-badge-admin.best-seller {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .status-badge-admin.sale {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 class="login-title">Admin Access</h2>
+            <input type="email" id="admin-email" class="login-input" placeholder="admin@shop.com"
+                value="admin@shop.com">
+            <input type="password" id="admin-pass" class="login-input" placeholder="Password" value="admin123">
+            <button class="login-btn" onclick="performLogin()">Login</button>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="main-app">
+        <div class="sidebar">
+            <div class="brand"><i class="fas fa-layer-group"></i> ShopPro<span>Admin</span></div>
+            <a onclick="switchTab('dashboard')" class="nav-link active" id="nav-dashboard"><i
+                    class="fas fa-chart-pie"></i> Dashboard</a>
+            <a onclick="switchTab('products')" class="nav-link" id="nav-products"><i class="fas fa-box"></i>
+                Products</a>
+            <a onclick="switchTab('orders')" class="nav-link" id="nav-orders"><i class="fas fa-shopping-cart"></i>
+                Orders</a>
+            <a onclick="switchTab('users')" class="nav-link" id="nav-users"><i class="fas fa-users"></i> Users</a>
+            <a href="/" class="nav-link exit"><i class="fas fa-sign-out-alt"></i> Exit</a>
+        </div>
+
+        <div class="main-content">
+            <div id="view-dashboard">
+                <div class="header">
+                    <h1 class="page-title">Overview</h1>
+                    <div class="date-display" id="date-display"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-title">Revenue</div>
+                        <div class="stat-value" id="stat-revenue">$0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Orders</div>
+                        <div class="stat-value" id="stat-orders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Users</div>
+                        <div class="stat-value" id="stat-users">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-products" class="hidden">
+                <div class="header">
+                    <h1 class="page-title">Products</h1><button class="btn-primary" onclick="openProductModal()"><i
+                            class="fas fa-plus"></i> Add New</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-orders" class="hidden">
+                <div class="header">
+                    <h1 class="page-title">Orders</h1>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-users" class="hidden">
+                <div class="header">
+                    <h1 class="page-title">Users</h1><button class="btn-primary" onclick="openAddUser()"><i
+                            class="fas fa-plus"></i> Add User</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Avatar</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Orders</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modal-title">Add Product</h2>
+            <input type="hidden" id="p-id">
+            <div class="form-group"><label>Name</label><input type="text" id="p-name"></div>
+            <div class="form-group"><label>Category</label><select id="p-cat">
+                    <option>Shoes</option>
+                    <option>Tech</option>
+                    <option>Audio</option>
+                    <option>Clothing</option>
+                    <option>Accessories</option>
+                </select></div>
+            <div class="form-group"><label>Status</label>
+                <select id="p-status">
+                    <option value="In Stock">In Stock</option>
+                    <option value="Out of Stock">Out of Stock</option>
+                    <option value="New Arrival">New Arrival</option>
+                    <option value="Best Seller">Best Seller</option>
+                    <option value="Sale">Sale</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Price ($)</label><input type="number" id="p-price"></div>
+            <div class="form-group"><label>Image URL</label><input type="text" id="p-img"></div>
+            <div class="modal-btn-group"><button class="btn-primary" onclick="saveProduct()">Save</button><button
+                    class="btn-primary btn-secondary" onclick="closeModal('productModal')">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="user-modal-title">Edit User</h2>
+            <input type="hidden" id="u-original-email"><input type="hidden" id="u-mode">
+            <div class="form-group"><label>Name</label><input type="text" id="u-name"></div>
+            <div class="form-group"><label>Email</label><input type="email" id="u-email"></div>
+            <div class="form-group"><label>Phone</label><input type="text" id="u-phone"></div>
+            <div class="form-group"><label>Password</label><input type="text" id="u-password"></div>
+            <div class="modal-btn-group"><button class="btn-primary" onclick="performUserSave()">Save</button><button
+                    class="btn-primary btn-secondary" onclick="closeModal('userModal')">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="modal" id="orderDetailModal">
+        <div class="modal-content large-modal">
+            <div class="modal-header-row">
+                <h2 class="modal-title">Order Details</h2><button class="icon-btn"
+                    onclick="closeModal('orderDetailModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="order-detail-body" id="order-detail-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+        let currentProducts = [], currentUsers = [], currentOrders = [];
+
+        async function adminFetch(endpoint, method = 'GET', body = null) {
+            const opts = { method, headers: { 'Content-Type': 'application/json' } };
+            if (body) opts.body = JSON.stringify(body);
+            const res = await fetch(API_BASE + endpoint, opts);
+            return await res.json();
+        }
+
+        function performLogin() {
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-pass').value;
+            adminFetch('/api/admin/login', 'POST', { email, password }).then(data => {
+                if (data.success) { document.getElementById('login-screen').classList.add('hidden'); document.getElementById('main-app').classList.remove('hidden'); loadData(); }
+                else alert(data.message);
+            });
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.main-content > div').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${tab}`).classList.add('active');
+        }
+
+        function loadData() {
+            document.getElementById('date-display').innerText = new Date().toDateString();
+            adminFetch('/api/admin/data').then(data => {
+                currentProducts = data.products; currentUsers = data.users || []; currentOrders = data.orders || [];
+                document.getElementById('stat-revenue').innerText = '$' + data.stats.revenue.toFixed(2);
+                document.getElementById('stat-orders').innerText = data.stats.orders;
+                document.getElementById('stat-users').innerText = data.stats.users;
+                renderProductsTable(data.products); renderOrdersTable(data.orders); renderUsersTable(currentUsers);
+            });
+        }
+
+        function renderProductsTable(products) {
+            document.getElementById('products-table').innerHTML = products.map(p => {
+                const statusClass = (p.status || 'In Stock').toLowerCase().replace(/\s+/g, '-');
+                return `<tr>
+                    <td><img src="${p.image}" class="img-thumb"></td>
+                    <td class="product-name">${p.name}</td>
+                    <td><span class="product-cat-badge">${p.category}</span></td>
+                    <td class="product-price">$${p.price.toFixed(2)}</td>
+                    <td><span class="status-badge-admin ${statusClass}">${p.status || 'In Stock'}</span></td>
+                    <td><div class="action-group">
+                        <button class="action-btn btn-edit" onclick="editProduct(${p.id})"><i class="fas fa-pen"></i></button>
+                        <button class="action-btn btn-delete" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+                    </div></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderOrdersTable(orders) {
+            document.getElementById('orders-table').innerHTML = orders.map(o => `<tr>
+                <td class="order-id">#${o.id}</td><td>${o.customer_email}</td><td>${o.items.length} Items</td><td class="order-total">$${o.total.toFixed(2)}</td>
+                <td><select class="status-select ${o.status.toLowerCase()}" onchange="updateStatus(${o.id}, this.value)"><option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option><option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option><option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option><option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option></select></td>
+                <td><button class="action-btn btn-view" onclick="viewOrder(${o.id})"><i class="fas fa-eye"></i></button></td>
+            </tr>`).join('');
+        }
+
+        function renderUsersTable(users) {
+            document.getElementById('users-table').innerHTML = users.map(u => `<tr>
+                <td><img src="${u.avatar || `https://ui-avatars.com/api/?name=${u.name}`}" class="img-thumb" style="border-radius:50%"></td>
+                <td class="product-name">${u.name}</td><td>${u.email}</td><td>${u.phone || '-'}</td><td><span class="product-cat-badge">${u.orders ? u.orders.length : 0} Orders</span></td>
+                <td><div class="action-group"><button class="action-btn btn-edit" onclick="openEditUser('${u.email}')"><i class="fas fa-pen"></i></button><button class="action-btn btn-delete" onclick="deleteUser('${u.email}')"><i class="fas fa-trash"></i></button></div></td>
+            </tr>`).join('');
+        }
+
+        function viewOrder(id) {
+            const order = currentOrders.find(o => o.id === id);
+            if (!order) return;
+            const itemsHtml = order.items.map(i => `<tr><td><div class="item-flex"><img src="${i.image}" class="item-mini-img"><span>${i.name}</span></div></td><td>${i.quantity}</td><td>$${i.price.toFixed(2)}</td><td style="font-weight:700;">$${(i.price * i.quantity).toFixed(2)}</td></tr>`).join('');
+            document.getElementById('order-detail-content').innerHTML = `
+                <div class="order-info-grid">
+                    <div class="info-group"><label>Order ID</label><div>#${order.id}</div></div><div class="info-group"><label>Date</label><div>${order.date}</div></div>
+                    <div class="info-group"><label>Customer</label><div>${order.customer_name || 'Guest'}</div></div><div class="info-group"><label>Phone</label><div>${order.customer_phone}</div></div>
+                    <div class="info-group" style="grid-column:span 2;"><label>Address</label><div>${order.shipping_address}</div></div>
+                </div>
+                <table class="invoice-table"><thead><tr><th width="50%">Item</th><th width="15%">Qty</th><th width="15%">Price</th><th width="20%">Total</th></tr></thead><tbody>${itemsHtml}</tbody></table>
+                <div class="invoice-footer"><div class="total-box"><span class="label">Total Amount</span><span class="amount">$${order.total.toFixed(2)}</span></div></div>`;
+            document.getElementById('orderDetailModal').classList.add('active');
+        }
+
+        function openProductModal() { document.getElementById('modal-title').innerText = "Add Product"; document.getElementById('p-id').value = ""; document.getElementById('p-name').value = ""; document.getElementById('p-price').value = ""; document.getElementById('p-img').value = ""; document.getElementById('p-status').value = "In Stock"; document.getElementById('productModal').classList.add('active'); }
+        function editProduct(id) { const p = currentProducts.find(x => x.id === id); if (!p) return; document.getElementById('modal-title').innerText = "Edit Product"; document.getElementById('p-id').value = p.id; document.getElementById('p-name').value = p.name; document.getElementById('p-cat').value = p.category; document.getElementById('p-price').value = p.price; document.getElementById('p-img').value = p.image; document.getElementById('p-status').value = p.status || 'In Stock'; document.getElementById('productModal').classList.add('active'); }
+        function saveProduct() {
+            const id = document.getElementById('p-id').value, name = document.getElementById('p-name').value, category = document.getElementById('p-cat').value, price = document.getElementById('p-price').value, image = document.getElementById('p-img').value, status = document.getElementById('p-status').value;
+            if (!name || !price) return alert("Fill required fields");
+            adminFetch('/api/admin/save-product', 'POST', { id: id ? parseInt(id) : null, name, category, price, image, status }).then(() => { closeModal('productModal'); loadData(); });
+        }
+        function deleteProduct(id) { if (confirm('Delete?')) adminFetch('/api/admin/delete-product', 'POST', { id }).then(() => loadData()); }
+
+        function openAddUser() { document.getElementById('user-modal-title').innerText = "Add User"; document.getElementById('u-mode').value = "create"; document.getElementById('u-original-email').value = ""; document.getElementById('u-name').value = ""; document.getElementById('u-email').value = ""; document.getElementById('u-phone').value = ""; document.getElementById('u-password').value = ""; document.getElementById('userModal').classList.add('active'); }
+        function openEditUser(email) { const u = currentUsers.find(x => x.email === email); if (!u) return; document.getElementById('user-modal-title').innerText = "Edit User"; document.getElementById('u-mode').value = "edit"; document.getElementById('u-original-email').value = u.email; document.getElementById('u-name').value = u.name; document.getElementById('u-email').value = u.email; document.getElementById('u-phone').value = u.phone || ''; document.getElementById('u-password').value = ""; document.getElementById('userModal').classList.add('active'); }
+        function performUserSave() {
+            const mode = document.getElementById('u-mode').value, name = document.getElementById('u-name').value, email = document.getElementById('u-email').value, phone = document.getElementById('u-phone').value, password = document.getElementById('u-password').value;
+            if (!name || !email) return alert("Name/Email required");
+            const ep = mode === 'create' ? '/api/admin/create-user' : '/api/admin/save-user';
+            const pl = mode === 'create' ? { name, email, phone, password } : { original_email: document.getElementById('u-original-email').value, name, email, phone, password };
+            if (mode === 'create' && !password) return alert("Password required");
+            adminFetch(ep, 'POST', pl).then(data => { if (data.success) { closeModal('userModal'); loadData(); } else alert(data.message); });
+        }
+        function deleteUser(email) { if (confirm('Delete user and all data?')) adminFetch('/api/admin/delete-user', 'POST', { email }).then(d => { if (d.success) loadData(); else alert(d.message); }); }
+        function updateStatus(oid, status) { adminFetch('/api/admin/update-status', 'POST', { order_id: oid, status }).then(() => loadData()); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    </script>
+</body>
+
+</html>
